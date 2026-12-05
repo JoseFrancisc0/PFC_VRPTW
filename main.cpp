@@ -86,6 +86,8 @@ int main(int argc, char** argv) {
                   << ";best_veh=" << best_solution.used_vehicles
                   << ";best_dist=" << best_solution.total_distance
                   << ";cpu_time=" << cpu_time_used
+                  << ";iters=" << solver->totalIterations()
+                  << ";phase1_iters=" << solver->phase1Iterations()
                   << ";valid=" << (is_valid ? 1 : 0)
                   << "\n";
 

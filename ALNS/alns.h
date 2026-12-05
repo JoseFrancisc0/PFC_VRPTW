@@ -45,6 +45,9 @@ class ALNS {
 
         Solution solve(int _max_iters);
 
+        int totalIterations() const { return total_iters; }
+        int phase1Iterations() const { return phase1_iters; }
+
     protected:
         SolverParams params;
 
@@ -63,6 +66,9 @@ class ALNS {
     private:
         Solution current_sol;
         Solution best_sol;
+
+        int total_iters = 0;   // iteraciones ejecutadas en total (fase 1 + fase 2)
+        int phase1_iters = 0;  // iteracion en que termino la fase 1
 
         bool accept(double cand_cost, double curr_cost, double temp);
 };

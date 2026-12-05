@@ -110,6 +110,7 @@ Solution ALNS::solve(int _max_iters) {
         route_phase = route_phase && iter < phase_iters && feasible_sol.used_vehicles > min_vehicles;
         if (!route_phase) {
             max_iters = iter + _max_iters;
+            phase1_iters = iter;
             onDistancePhase(iter);
         }
 
@@ -180,5 +181,6 @@ Solution ALNS::solve(int _max_iters) {
         }
     }
 
+    total_iters = max_iters;
     return best_sol;
 }
